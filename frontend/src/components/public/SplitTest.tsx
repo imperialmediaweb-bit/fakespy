@@ -44,6 +44,7 @@ export function SplitTest() {
   const [pos, setPos] = useState(50); // % of the frame showing ad A
   const frame = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
+  const startX = useRef(0);
 
   const fromPointer = useCallback((clientX: number) => {
     const r = frame.current?.getBoundingClientRect(); if (!r) return;
@@ -65,9 +66,17 @@ export function SplitTest() {
   return (
     <div className="grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-8 lg:gap-12 items-start">
       <div>
-        <div ref={frame} className="relative aspect-[4/3.4] sm:aspect-[4/3] select-none touch-none overflow-hidden border-2 border-[#1b1814] bg-card"
-          onPointerDown={e => { dragging.current = true; (e.target as HTMLElement).setPointerCapture?.(e.pointerId); fromPointer(e.clientX); }}
-          onPointerMove={e => { if (dragging.current) fromPointer(e.clientX); }}
+        <div ref={frame} className="relative aspect-[4/3.4] sm:aspect-[4/3] select-none touch-pan-y overflow-hidden border-2 border-[#1b1814] bg-card"
+          onPointerDown={e => {
+            dragging.current = true; startX.current = e.clientX;
+            // Mouse/pen: jump to the click. Touch: wait for a sideways move so vertical swipes still scroll the page.
+            if (e.pointerType !== 'touch') { e.currentTarget.setPointerCapture?.(e.pointerId); fromPointer(e.clientX); }
+          }}
+          onPointerMove={e => {
+            if (!dragging.current) return;
+            if (e.pointerType === 'touch' && Math.abs(e.clientX - startX.current) < 6) return;
+            fromPointer(e.clientX);
+          }}
           onPointerUp={() => { dragging.current = false; }} onPointerCancel={() => { dragging.current = false; }}>
           <div className="absolute inset-0"><Ad variant="b" /></div>
           <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} aria-hidden="true"><Ad variant="a" /></div>
