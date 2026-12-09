@@ -55,7 +55,7 @@ export default function AdminDashboard() {
     <div>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Admin Dashboard</h1>
+          <h1 className="text-[clamp(2rem,3.4vw,2.8rem)] leading-none font-semibold">Admin dashboard</h1>
           <p className="text-muted-foreground mt-1">Platform overview · {stats.currentMonth}</p>
         </div>
         <div className={`flex items-center gap-2 text-sm ${health === 'ready' ? 'text-green-400' : health === 'degraded' ? 'text-red-400' : 'text-muted-foreground'}`} role="status">
@@ -64,15 +64,14 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-3 mb-8 border-t border-foreground/80">
         {statCards.map(s => (
-          <Link key={s.label} to={s.href} className="group border border-border rounded-xl bg-card p-5 hover:border-primary/30 transition-all hover:shadow-lg hover:shadow-primary/5">
-            <div className="flex items-center justify-between mb-3">
-              <div className={`rounded-lg ${s.bg} p-2.5`}><s.icon className={`h-5 w-5 ${s.color}`} aria-hidden="true" /></div>
-              <ArrowUpRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
-            </div>
-            <p className="text-2xl font-bold tabular-nums">{s.value}</p>
-            <p className="text-sm text-muted-foreground mt-0.5">{s.label}</p>
+          <Link key={s.label} to={s.href} className="group px-4 sm:px-6 py-5 border-b border-border [&:not(:nth-child(3n+1))]:lg:border-l transition-colors hover:bg-card/60">
+            <p className="flex items-center justify-between text-sm text-muted-foreground">
+              <span className="flex items-center gap-2"><s.icon className="h-4 w-4" aria-hidden="true" />{s.label}</span>
+              <ArrowUpRight className="h-4 w-4 text-primary opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" aria-hidden="true" />
+            </p>
+            <p className="font-display text-5xl font-semibold tabular-nums mt-2 group-hover:text-primary transition-colors">{s.value}</p>
           </Link>
         ))}
       </div>

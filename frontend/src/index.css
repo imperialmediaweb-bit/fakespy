@@ -122,3 +122,41 @@ html.paper-root ::-webkit-scrollbar-thumb { background: #1b1814; border: 3px sol
 @media (prefers-reduced-motion: reduce) {
   .paper *, .paper *::before, .paper *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Status hues re-tuned for paper (the dark-UI 400 shades fail contrast on light). */
+.paper {
+  --color-yellow-400: #8a5a00; --color-yellow-500: #b07700;
+  --color-green-400: #2f6b3a;  --color-green-500: #2f7d3f;
+  --color-red-400: #a3191b;    --color-red-500: #c2281e;
+  --color-blue-400: #1d4fa8;   --color-blue-500: #2457b8;
+  --color-gray-400: #574f44;   --color-gray-500: #6b6357;
+  --color-purple-300: #5b2f91; --color-purple-400: #5b2f91; --color-purple-500: #6d3bab;
+  --color-pink-400: #9c2457;   --color-pink-500: #b02a63;
+  --color-cyan-400: #0f6470;   --color-cyan-500: #127a88;
+  --color-orange-400: #a24510; --color-orange-500: #c2551a;
+}
+
+/* App shell: titles stay serif, working headings switch to the sans for scanning. */
+.paper-app :where(h2, h3, h4) { font-family: var(--font-sans); letter-spacing: -0.01em; }
+.paper-app :where(table) { font-variant-numeric: tabular-nums; }
+
+/* Ink panel (sidebar): same tokens, inverted. */
+.paper-ink {
+  --color-foreground: #f2ece0;
+  --color-muted-foreground: #b9ae9b;
+  --color-border: rgb(242 236 224 / 0.14);
+  --color-card: #24201b;
+  --color-muted: rgb(242 236 224 / 0.08);
+  background: #1b1814;
+  color: #f2ece0;
+}
+/* Page titles in the app: serif, larger, one consistent step above section headings. */
+.paper-app main :where(h1) { font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1.05; font-weight: 600; letter-spacing: -0.02em; }
+
+/* App surfaces: square-ish paper cards instead of soft rounded SaaS boxes. */
+.paper-app :where(.rounded-xl, .rounded-2xl, .rounded-lg) { border-radius: 4px; }
+.paper-app :where(.bg-card.border, .bg-card.border-border) { box-shadow: 0 1px 0 rgb(60 40 20 / 0.06); }
+.paper-app :where(a.bg-card, .bg-card.group):hover { box-shadow: 0 1px 1px rgb(60 40 20 / 0.08), 0 12px 24px -14px rgb(60 40 20 / 0.4); }
+.paper-app :where(th) { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted-foreground); }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.page-in { animation: page-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }

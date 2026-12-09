@@ -1,20 +1,21 @@
 /**
- * Single source of truth for Recharts styling, aligned with the tokens in
+ * Single source of truth for Recharts styling, aligned with the paper tokens in
  * index.css (Recharts needs concrete color strings, not CSS variables).
  */
 export const chartTheme = {
-  primary: 'hsl(262 83% 58%)',
-  primaryFill: 'hsl(262 83% 58% / 0.15)',
-  series: ['hsl(262 83% 58%)', 'hsl(271 91% 65%)', 'hsl(270 95% 75%)', 'hsl(263 70% 50%)', 'hsl(258 90% 66%)', 'hsl(268 100% 92%)'],
-  axisTick: { fill: 'hsl(215 20% 55%)', fontSize: 12 },
+  primary: '#c2381a',
+  primaryFill: 'rgb(194 56 26 / 0.14)',
+  // ink-red first, then ink, then warm neutrals: distinguishable without a rainbow
+  series: ['#c2381a', '#1b1814', '#8a5a00', '#2f6b3a', '#1d4fa8', '#9a8f7c'],
+  axisTick: { fill: '#574f44', fontSize: 12 },
   tooltip: {
     contentStyle: {
-      backgroundColor: 'hsl(224 71% 6%)',
-      border: '1px solid hsl(216 34% 17%)',
-      borderRadius: 8,
-      color: 'hsl(213 31% 91%)',
+      backgroundColor: '#1b1814',
+      border: '1px solid #1b1814',
+      borderRadius: 3,
+      color: '#f2ece0',
     },
-    itemStyle: { color: 'hsl(213 31% 91%)' },
-    labelStyle: { color: 'hsl(215 20% 55%)' },
+    itemStyle: { color: '#f2ece0' },
+    labelStyle: { color: '#b9ae9b' },
   },
 } as const;
