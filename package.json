@@ -1,7 +1,7 @@
 {
-  "name": "fakespy-backend",
+  "name": "adxura-backend",
   "version": "1.0.0",
-  "description": "FakeSpy AI – Ad Intelligence & Ad Generator Backend",
+  "description": "Adxura – Ad Intelligence & Ad Generator Backend",
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",

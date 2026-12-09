@@ -75,9 +75,9 @@ export class AuthService {
     const emailProvider = getEmailProvider();
     await emailProvider.send({
       to: email.toLowerCase(),
-      subject: 'FakeSpy AI – Verify Your Email',
-      text: `Welcome to FakeSpy AI!\n\nPlease verify your email by visiting:\n${verifyUrl}`,
-      html: `<p>Welcome to FakeSpy AI!</p><p><a href="${verifyUrl}">Click here to verify your email</a>.</p>`,
+      subject: 'Adxura – Verify Your Email',
+      text: `Welcome to Adxura!\n\nPlease verify your email by visiting:\n${verifyUrl}`,
+      html: `<p>Welcome to Adxura!</p><p><a href="${verifyUrl}">Click here to verify your email</a>.</p>`,
     });
 
     logger.info({ userId: user.id }, 'User registered');
@@ -167,7 +167,7 @@ export class AuthService {
     const emailProvider = getEmailProvider();
     await emailProvider.send({
       to: user.email,
-      subject: 'FakeSpy AI – Reset Your Password',
+      subject: 'Adxura – Reset Your Password',
       text: `You requested a password reset.\n\nClick the link below to reset your password (expires in 1 hour):\n${resetUrl}\n\nIf you did not request this, please ignore this email.`,
       html: `<p>You requested a password reset.</p><p><a href="${resetUrl}">Click here to reset your password</a> (expires in 1 hour).</p><p>If you did not request this, please ignore this email.</p>`,
     });

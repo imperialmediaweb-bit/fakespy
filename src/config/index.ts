@@ -54,7 +54,7 @@ export const config = {
     port: parseInt(optional('SMTP_PORT', '587'), 10),
     user: optional('SMTP_USER', ''),
     pass: optional('SMTP_PASS', ''),
-    from: optional('EMAIL_FROM', 'noreply@fakespy.ai'),
+    from: optional('EMAIL_FROM', 'noreply@adxura.com'),
   },
 
   encryptionKey: required('ENCRYPTION_KEY'),

@@ -2,7 +2,7 @@ import { Queue, Worker, Job } from 'bullmq';
 import { getRedis } from '../lib/redis';
 import { logger } from '../lib/logger';
 
-const QUEUE_NAME = 'fakespy-jobs';
+const QUEUE_NAME = 'adxura-jobs';
 
 let queue: Queue | null = null;
 let worker: Worker | null = null;

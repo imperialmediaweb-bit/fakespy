@@ -27,7 +27,7 @@ async function main() {
         env: config.env,
         prefix: config.apiPrefix,
       },
-      `FakeSpy API server started on port ${config.port}`,
+      `Adxura API server started on port ${config.port}`,
     );
   });
 

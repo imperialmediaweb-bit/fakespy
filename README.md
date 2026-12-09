@@ -1,6 +1,6 @@
-# FakeSpy AI – Backend API
+# Adxura – Backend API
 
-Production-grade backend for FakeSpy AI, an Ad Intelligence & Ad Generator SaaS platform.
+Production-grade backend for Adxura, an Ad Intelligence & Ad Generator SaaS platform.
 
 ## Tech Stack
 
