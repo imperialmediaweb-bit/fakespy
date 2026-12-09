@@ -30,7 +30,7 @@ function renderContent(content: string): ReactNode[] {
     if (trimmed.startsWith('- ')) { listBuffer.push(trimmed.slice(2)); return; }
     flushList(`ul-${i}`);
     if (!trimmed) return;
-    if (trimmed.startsWith('## ')) { nodes.push(<h2 key={i} className="text-xl font-bold mt-8 mb-4">{trimmed.slice(3)}</h2>); return; }
+    if (trimmed.startsWith('## ')) { nodes.push(<h2 key={i} className="text-2xl font-semibold mt-10 mb-4">{trimmed.slice(3)}</h2>); return; }
     if (trimmed.startsWith('### ')) { nodes.push(<h3 key={i} className="text-lg font-semibold mt-6 mb-3">{trimmed.slice(4)}</h3>); return; }
     nodes.push(<p key={i} className="text-muted-foreground mb-4 leading-relaxed">{trimmed}</p>);
   });
@@ -92,7 +92,7 @@ export default function BlogPostPage() {
         </Link>
 
         {post.featuredImage && (
-          <div className="rounded-2xl overflow-hidden mb-8 border border-border">
+          <div className="overflow-hidden mb-8 border border-foreground/80">
             <img src={post.featuredImage} alt={post.title} className="w-full aspect-[2/1] object-cover" loading="eager" />
           </div>
         )}
@@ -107,7 +107,7 @@ export default function BlogPostPage() {
           </time>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl font-bold leading-tight mb-6">{post.title}</h1>
+        <h1 className="text-[clamp(2.2rem,5vw,3.6rem)] font-semibold leading-[1.02] mb-6">{post.title}</h1>
 
         {post.excerpt && (
           <p className="text-lg text-muted-foreground leading-relaxed mb-8 border-l-2 border-primary/30 pl-4 italic">{post.excerpt}</p>
@@ -128,7 +128,7 @@ export default function BlogPostPage() {
           </div>
         )}
 
-        <aside className="mt-12 rounded-xl bg-primary/5 border border-primary/20 p-8 text-center">
+        <aside className="mt-12 cutout relative p-8 text-center">
           <h2 className="text-lg font-semibold">Ready to improve your ad strategy?</h2>
           <p className="text-sm text-muted-foreground mt-2">Try Adxura free — AI-powered ad intelligence and generation.</p>
           <Link to="/register" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-2.5 rounded-lg font-medium hover:bg-primary/90 transition-colors mt-4 text-sm">Get Started Free</Link>

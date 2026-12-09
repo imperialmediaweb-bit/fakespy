@@ -4,7 +4,7 @@ export default function TermsPage() {
   return (
     <PublicLayout>
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <h1 className="text-4xl font-bold mb-8">Terms of Service</h1>
+        <h1 className="text-[clamp(2.4rem,5vw,3.8rem)] font-semibold leading-none mb-10">Terms of Service</h1>
         <p className="text-sm text-muted-foreground mb-8">Last updated: March 28, 2026</p>
 
         <div className="space-y-8 text-sm text-muted-foreground leading-relaxed">

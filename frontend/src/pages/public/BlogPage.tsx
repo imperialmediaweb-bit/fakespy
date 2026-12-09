@@ -17,7 +17,7 @@ function Cover({ post, wide }: { post: BlogPost; wide?: boolean }) {
       <img src={post.featuredImage} alt="" loading={wide ? 'eager' : 'lazy'} decoding="async" width={wide ? 1200 : 640} height={wide ? 514 : 360} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
     </div>
   ) : (
-    <div className={`${ratio} bg-gradient-to-br from-primary/10 via-primary/5 to-transparent flex items-center justify-center`}>
+    <div className={`${ratio} bg-muted flex items-center justify-center`}>
       <FileText className={`${wide ? 'h-16 w-16' : 'h-10 w-10'} text-primary/20`} aria-hidden="true" />
     </div>
   );
@@ -43,10 +43,10 @@ export default function BlogPage() {
 
   return (
     <PublicLayout>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold">Blog</h1>
-          <p className="mt-3 text-muted-foreground text-lg">Insights on ad strategy, marketing intelligence, and AI-powered advertising.</p>
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-20">
+        <div className="mb-14">
+          <h1 className="text-[clamp(2.6rem,6vw,4.8rem)] leading-[0.95] font-semibold">The swipe file, annotated.</h1>
+          <p className="mt-5 text-muted-foreground text-lg max-w-[56ch]">Insights on ad strategy, marketing intelligence, and AI-powered advertising.</p>
         </div>
 
         {loading ? <LoadingSpinner text="Loading articles..." /> : error ? <ErrorState message={error} onRetry={load} /> : posts.length === 0 ? (
@@ -56,14 +56,14 @@ export default function BlogPage() {
             {featured && page === 1 && (
               <article className="mb-12">
                 <Link to={`/blog/${featured.slug}`} className="block group">
-                  <div className="rounded-2xl border border-border bg-card overflow-hidden hover:border-primary/30 transition-all hover:shadow-lg hover:shadow-primary/5">
+                  <div className="border border-foreground/80 bg-card overflow-hidden transition-transform duration-500 hover:-translate-y-1">
                     <Cover post={featured} wide />
                     <div className="p-8">
                       <div className="flex items-center gap-3 mb-3">
                         {featured.category && <span className="text-xs font-medium text-primary bg-primary/10 px-2.5 py-1 rounded-full">{featured.category.name}</span>}
                         <time dateTime={featured.publishedAt || featured.createdAt} className="text-xs text-muted-foreground">{fmt(featured.publishedAt || featured.createdAt, true)}</time>
                       </div>
-                      <h2 className="text-2xl font-bold group-hover:text-primary transition-colors">{featured.title}</h2>
+                      <h2 className="text-3xl font-semibold leading-tight group-hover:text-primary transition-colors">{featured.title}</h2>
                       {featured.excerpt && <p className="text-muted-foreground mt-3 text-lg leading-relaxed">{featured.excerpt}</p>}
                       <span className="inline-flex items-center gap-1 text-sm text-primary mt-4 font-medium">Read article <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
                     </div>
@@ -77,7 +77,7 @@ export default function BlogPage() {
                 {(page === 1 ? rest : posts).map(post => (
                   <article key={post.id} className="h-full">
                     <Link to={`/blog/${post.slug}`} className="group block h-full">
-                      <div className="rounded-xl border border-border bg-card overflow-hidden hover:border-primary/30 transition-all hover:shadow-lg hover:shadow-primary/5 h-full flex flex-col">
+                      <div className="border border-border bg-card overflow-hidden transition-transform duration-500 hover:-translate-y-1 hover:border-foreground/60">
                         <Cover post={post} />
                         <div className="p-5 flex flex-col flex-1">
                           <div className="flex items-center gap-2 mb-2">

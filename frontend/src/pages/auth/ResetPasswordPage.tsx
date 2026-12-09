@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { authApi } from '@/api/auth';
 import { getApiErrorMessage, getApiFieldErrors } from '@/api/client';
-import { AdxuraLogo } from '@/components/shared/AdxuraLogo';
+import { AuthLayout } from '@/components/layout/AuthLayout';
 import { InlineAlert, inputClass, btnPrimary } from '@/components/shared';
 import { Loader2, CheckCircle2 } from 'lucide-react';
 
@@ -17,9 +17,9 @@ export default function ResetPasswordPage() {
   const [fieldError, setFieldError] = useState('');
 
   if (!token) return (
-    <main className="min-h-screen flex items-center justify-center px-4">
+    <AuthLayout>
       <div className="text-center"><h1 className="text-xl font-semibold">Invalid reset link</h1><p className="text-muted-foreground mt-2">This link is invalid or has expired.</p><Link to="/forgot-password" className="text-primary hover:underline text-sm mt-4 inline-block">Request a new link</Link></div>
-    </main>
+    </AuthLayout>
   );
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -30,9 +30,9 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-sm">
-        <div className="text-center mb-8"><Link to="/" className="hover:opacity-90 transition-opacity inline-block" aria-label="Adxura home"><AdxuraLogo size="default" /></Link><h1 className="text-xl font-semibold mt-4">Set new password</h1></div>
+    <AuthLayout>
+      <div>
+        <div className="mb-8"><h1 className="text-4xl font-semibold leading-none">Set new password</h1></div>
         {done ? (
           <div className="text-center py-8 border border-border rounded-xl bg-card p-6" role="status">
             <CheckCircle2 className="h-10 w-10 text-primary mx-auto mb-3" aria-hidden="true" />
@@ -51,6 +51,6 @@ export default function ResetPasswordPage() {
           </form>
         )}
       </div>
-    </main>
+    </AuthLayout>
   );
 }

@@ -45,3 +45,80 @@
     border-radius: var(--radius);
   }
 }
+
+/* ───────────────────────── Public "swipe file" world ─────────────────────────
+   Scoped to .paper so the dashboard/admin keep their own theme. Every Tailwind
+   colour utility reads these variables, so shared components re-skin for free. */
+.paper {
+  --color-background: #f2ece0;
+  --color-foreground: #1b1814;
+  --color-card: #fbf8f1;
+  --color-card-foreground: #1b1814;
+  --color-popover: #fbf8f1;
+  --color-popover-foreground: #1b1814;
+  --color-primary: #c2381a;
+  --color-primary-foreground: #fffaf3;
+  --color-secondary: #e7dfcf;
+  --color-secondary-foreground: #1b1814;
+  --color-muted: #e7dfcf;
+  --color-muted-foreground: #574f44;
+  --color-accent: #e7dfcf;
+  --color-accent-foreground: #1b1814;
+  --color-destructive: #a3191b;
+  --color-destructive-foreground: #fffaf3;
+  --color-border: #d3c8b4;
+  --color-input: #c9bda6;
+  --color-ring: #c2381a;
+  --color-success: #2f6b3a;
+  --color-warning: #8a5a00;
+  --ink: #1b1814;
+  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --tape: rgb(236 220 170 / 0.78);
+  color-scheme: light;
+  background-color: var(--color-background);
+  /* faint paper grain, ~400 bytes, no image request */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--color-foreground);
+  font-family: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: 'ss01';
+}
+.paper :where(h1, h2, h3, .font-display) {
+  font-family: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.paper :where(p) { text-wrap: pretty; }
+.paper .font-hand { font-family: 'Caveat', 'Bradley Hand', cursive; letter-spacing: 0; }
+.paper ::selection { background: #c2381a; color: #fffaf3; }
+.paper :where(input, textarea) { caret-color: #c2381a; }
+.paper :where(a) { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.paper :where(button, a, [role="button"], [role="tab"], [role="slider"], input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+html.paper-root { background: #f2ece0; color-scheme: light; scrollbar-color: #1b1814 #e7dfcf; }
+html.paper-root.lenis-smooth { scroll-behavior: auto !important; }
+html.paper-root ::-webkit-scrollbar { width: 11px; }
+html.paper-root ::-webkit-scrollbar-track { background: #e7dfcf; }
+html.paper-root ::-webkit-scrollbar-thumb { background: #1b1814; border: 3px solid #e7dfcf; border-radius: 6px; }
+
+/* Cut-out clipping: a slightly irregular scissor edge */
+.cutout {
+  background: var(--color-card);
+  box-shadow: 0 1px 1px rgb(60 40 20 / 0.08), 0 10px 24px -12px rgb(60 40 20 / 0.35);
+  clip-path: polygon(0.6% 1.2%, 99.2% 0, 100% 98.6%, 1.4% 100%);
+}
+.tape {
+  position: absolute; width: 84px; height: 24px; background: var(--tape);
+  box-shadow: 0 1px 2px rgb(60 40 20 / 0.12);
+  mask-image: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent 0);
+}
+.ink-rule { background-image: linear-gradient(var(--color-border), var(--color-border)); background-size: 100% 1px; background-repeat: no-repeat; background-position: bottom; }
+.marker-underline {
+  background-image: linear-gradient(transparent 62%, rgb(194 56 26 / 0.22) 62%, rgb(194 56 26 / 0.22) 92%, transparent 92%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper *, .paper *::before, .paper *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

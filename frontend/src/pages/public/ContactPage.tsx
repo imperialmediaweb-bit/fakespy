@@ -27,20 +27,22 @@ export default function ContactPage() {
 
   return (
     <PublicLayout>
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="text-center mb-12">
-          <div className="rounded-full bg-primary/10 w-12 h-12 flex items-center justify-center mx-auto mb-4"><Mail className="h-6 w-6 text-primary" aria-hidden="true" /></div>
-          <h1 className="text-4xl font-bold">Contact Us</h1>
-          <p className="mt-3 text-muted-foreground">Have a question or feedback? We'd love to hear from you.</p>
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-24 grid lg:grid-cols-[1fr_minmax(0,34rem)] gap-12 lg:gap-20 items-start">
+        <div>
+          <h1 className="text-[clamp(2.6rem,6vw,4.8rem)] leading-[0.95] font-semibold max-w-[12ch]">Tell us what you’re selling.</h1>
+          <p className="mt-6 text-lg text-muted-foreground max-w-[44ch]">Questions, feedback, a custom integration for your ad stack. A person reads every message.</p>
+          <p className="hidden lg:flex items-center gap-2 mt-10 text-[15px]"><Mail className="h-5 w-5 text-primary" aria-hidden="true" /> Replies usually within one business day.</p>
         </div>
+        <div>
         {sent ? (
-          <div className="text-center py-12 border border-border rounded-xl bg-card" role="status">
+          <div className="cutout relative text-center py-12 px-6" role="status">
             <CheckCircle2 className="h-10 w-10 text-primary mx-auto mb-3" aria-hidden="true" />
             <h2 className="text-xl font-semibold">Message sent</h2>
             <p className="text-muted-foreground mt-2">Thanks, {form.name}. We'll reply to {form.email} as soon as possible.</p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-6 border border-border rounded-xl bg-card p-8" noValidate>
+          <form onSubmit={handleSubmit} className="cutout relative space-y-6 p-7 sm:p-8" noValidate>
+            <span className="tape -top-3 left-10 rotate-[-5deg]" aria-hidden="true" />
             {error && <InlineAlert onDismiss={() => setError('')}>{error}</InlineAlert>}
             <div>
               <label htmlFor="contact-name" className="block text-sm font-medium mb-1.5">Name</label>
@@ -67,6 +69,7 @@ export default function ContactPage() {
             </button>
           </form>
         )}
+        </div>
       </div>
     </PublicLayout>
   );

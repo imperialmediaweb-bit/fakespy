@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { PublicLayout } from '@/components/layout/PublicLayout';
 import { useSeo, PUBLIC_ROUTE_SEO } from '@/lib/seo';
-import { CheckCircle2 } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 const plans = [
   { name: 'Free', price: 0, features: ['3 analyses / month', '10 generations / month', '3 projects', '5 exports / month', 'All 6 ad types', 'Ad scoring & variations'], cta: 'Get Started', highlighted: false },
@@ -23,25 +23,25 @@ export default function PricingPage() {
 
   return (
     <PublicLayout>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold">Pricing</h1>
-          <p className="mt-3 text-muted-foreground text-lg">Start free. Scale as you grow. Cancel anytime.</p>
-        </div>
-        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {plans.map(p => (
-            <section key={p.name} aria-labelledby={`plan-${p.name}`} className={`rounded-xl border p-8 flex flex-col ${p.highlighted ? 'border-primary bg-primary/5 ring-1 ring-primary/20' : 'border-border bg-card'}`}>
-              {p.highlighted && <span className="self-start text-xs font-medium bg-primary text-primary-foreground px-2.5 py-1 rounded-full mb-4">Most popular</span>}
-              <h2 id={`plan-${p.name}`} className="text-xl font-semibold">{p.name}</h2>
-              <p className="mt-4 mb-8"><span className="text-5xl font-bold">${p.price}</span><span className="text-muted-foreground">/mo</span></p>
-              <ul className="space-y-3 mb-8 flex-1">
-                {p.features.map(f => <li key={f} className="flex items-center gap-2 text-sm"><CheckCircle2 className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />{f}</li>)}
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-24">
+        <h1 className="text-[clamp(2.6rem,6vw,5rem)] leading-[0.95] font-semibold max-w-[15ch]">Cheaper than one ad that flops.</h1>
+        <p className="mt-6 text-lg text-muted-foreground max-w-[50ch]">Start free. Upgrade when the quota gets in your way. Cancel anytime.</p>
+        <div className="mt-14 grid md:grid-cols-3 gap-8 md:gap-6 items-start">
+          {plans.map((p, i) => (
+            <section key={p.name} aria-labelledby={`plan-${p.name}`}
+              className={`relative p-7 sm:p-8 flex flex-col ${p.highlighted ? 'bg-[#1b1814] text-[#f2ece0] md:-translate-y-4 shadow-[0_30px_50px_-30px_rgb(27_24_20/0.8)]' : `cutout ${i ? 'md:rotate-[0.8deg]' : 'md:rotate-[-0.8deg]'}`}`}>
+              {!p.highlighted && <span className="tape -top-3 left-1/2 -translate-x-1/2 rotate-[-3deg]" aria-hidden="true" />}
+              {p.highlighted && <p className="font-hand text-2xl text-[#ff8a63] absolute -top-6 right-6 rotate-[4deg]">most teams pick this</p>}
+              <h2 id={`plan-${p.name}`} className="text-2xl font-semibold">{p.name}</h2>
+              <p className="mt-3"><span className="font-display text-6xl font-semibold">${p.price}</span><span className={p.highlighted ? 'text-[#f2ece0]/65' : 'text-muted-foreground'}> /month</span></p>
+              <ul className={`mt-6 pt-6 border-t border-dashed space-y-2.5 list-none p-0 flex-1 ${p.highlighted ? 'border-[#f2ece0]/30' : 'border-foreground/30'}`}>
+                {p.features.map(f => <li key={f} className="flex gap-2.5 text-[15px]"><Check className={`h-4 w-4 mt-1 shrink-0 ${p.highlighted ? 'text-[#ff8a63]' : 'text-primary'}`} aria-hidden="true" />{f}</li>)}
               </ul>
-              <Link to="/register" className={`text-center py-3 rounded-lg font-medium transition-colors ${p.highlighted ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border border-border hover:bg-muted/50'}`}>{p.cta}</Link>
+              <Link to="/register" className={`mt-8 inline-flex justify-center py-3 font-semibold rounded-[3px] transition-colors ${p.highlighted ? 'bg-primary text-primary-foreground hover:bg-[#d8461f]' : 'border border-foreground hover:bg-foreground hover:text-background'}`}>{p.cta}</Link>
             </section>
           ))}
         </div>
-        <p className="text-center text-sm text-muted-foreground mt-10">Generation credits are also used by ad scoring, audience profiles and ad variations. Quotas reset monthly. Payments are processed securely by Stripe.</p>
+        <p className="mt-12 text-[15px] text-muted-foreground max-w-[70ch]">Generation credits are also used by ad scoring, audience profiles and ad variations. Quotas reset monthly. Payments are processed securely by Stripe.</p>
       </div>
     </PublicLayout>
   );

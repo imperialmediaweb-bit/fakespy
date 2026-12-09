@@ -2,14 +2,14 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { getApiErrorMessage, getApiFieldErrors } from '@/api/client';
-import { AdxuraLogo } from '@/components/shared/AdxuraLogo';
+import { AuthLayout } from '@/components/layout/AuthLayout';
 import { InlineAlert, inputClass, btnPrimary } from '@/components/shared';
 import { Loader2 } from 'lucide-react';
 
 // Demo accounts intentionally shown for evaluation (USER role, quota-limited plans).
 const DEMO_ACCOUNTS = [
   { label: 'Pro Account', email: 'pro@adxura.com', password: 'Pro12345!', badge: 'PRO', color: 'bg-primary/10 text-primary border-primary/20' },
-  { label: 'Agency Account', email: 'agency@adxura.com', password: 'Agency123!', badge: 'AGENCY', color: 'bg-purple-500/10 text-purple-300 border-purple-500/20' },
+  { label: 'Agency Account', email: 'agency@adxura.com', password: 'Agency123!', badge: 'AGENCY', color: 'bg-foreground text-background border-foreground' },
 ];
 
 export default function LoginPage() {
@@ -34,12 +34,11 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-sm">
-        <div className="text-center mb-8">
-          <Link to="/" className="hover:opacity-90 transition-opacity inline-block" aria-label="Adxura home"><AdxuraLogo size="default" /></Link>
-          <h1 className="text-xl font-semibold mt-4">Welcome back</h1>
-          <p className="text-sm text-muted-foreground mt-1">Sign in to your account</p>
+    <AuthLayout>
+      <div>
+        <div className="mb-8">
+          <h1 className="text-4xl font-semibold leading-none">Welcome back</h1>
+          <p className="text-[15px] text-muted-foreground mt-3">Sign in to your account</p>
         </div>
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           {error && <InlineAlert onDismiss={() => setError('')}>{error}</InlineAlert>}
@@ -76,6 +75,6 @@ export default function LoginPage() {
           </div>
         </section>
       </div>
-    </main>
+    </AuthLayout>
   );
 }
